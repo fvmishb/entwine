@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Entwine — the shape of you two</title>
+    <meta
+      name="description"
+      content="Turn two names into a one-of-a-kind keepsake: the harmonograph where your two rhythms meet. A frame-worthy gift for anniversaries, weddings, and the people you love."
+    />
+    <meta property="og:title" content="Entwine — the shape of you two" />
+    <meta
+      property="og:description"
+      content="Two names become a single, one-of-a-kind drawing. What does your shape look like?"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fvmishb.github.io/entwine/" />
+    <meta property="og:image" content="https://fvmishb.github.io/entwine/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Entwine — the shape of you two" />
+    <meta
+      name="twitter:description"
+      content="Two names become a single, one-of-a-kind drawing. What does your shape look like?"
+    />
+    <meta name="twitter:image" content="https://fvmishb.github.io/entwine/og.png" />
+    <link rel="canonical" href="https://fvmishb.github.io/entwine/" />
+    <meta
+      name="keywords"
+      content="personalized gift, couples gift, anniversary gift, wedding keepsake, name art, two names art, custom wall art, harmonograph, valentines gift"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Entwine",
+        "url": "https://fvmishb.github.io/entwine/",
+        "description": "Turn two names into a one-of-a-kind harmonograph keepsake — the shape of you two. A frame-worthy personalized gift for couples, anniversaries, and weddings.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "image": "https://fvmishb.github.io/entwine/og.png",
+        "offers": {
+          "@type": "Offer",
+          "name": "Entwine Print Pass",
+          "price": "14.00",
+          "priceCurrency": "USD",
+          "description": "Unlock your keepsake as a 300-DPI, mark-free PNG + vector SVG, made to frame."
+        }
+      }
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Entwine</span>
+      </div>
+      <p class="brand-tag">the shape of you two</p>
+    </header>
+
+    <main class="layout">
+      <section class="stage-wrap">
+        <div class="stage-frame">
+          <canvas id="stage" aria-label="Your harmonograph"></canvas>
+        </div>
+        <p id="caption" class="caption">Two names. One shape.</p>
+      </section>
+
+      <aside class="panel">
+        <h1 class="headline">Two names,<br />one shape.</h1>
+        <p class="sub">
+          Every pairing draws a different curve — the interference of two
+          rhythms swinging together. Yours has never existed before.
+        </p>
+
+        <div class="examples">
+          <span class="examples-label">See a few</span>
+          <div id="examples" class="example-chips"></div>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span>First person</span>
+            <input id="nameA" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Marie" />
+          </label>
+          <label class="field">
+            <span>Second person</span>
+            <input id="nameB" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Pierre" />
+          </label>
+          <label class="field field-date">
+            <span>The day it began <em>(optional)</em></span>
+            <input id="date" type="date" />
+          </label>
+        </div>
+
+        <div class="themes-row">
+          <span class="themes-label">Palette</span>
+          <div id="themes" class="themes"></div>
+        </div>
+
+        <div class="actions">
+          <button id="shareBtn" class="btn btn-ghost" type="button">Share link</button>
+          <button id="downloadFree" class="btn btn-ghost" type="button">Free download</button>
+        </div>
+        <button id="printBtn" class="btn btn-primary" type="button">
+          Get the Print Pass — <span id="priceTag">$14</span>
+        </button>
+        <p class="fineprint">
+          Free download is web-resolution with a small mark. The Print Pass
+          unlocks a 300-DPI, mark-free PNG + SVG, captioned with your names —
+          made to frame.
+        </p>
+      </aside>
+    </main>
+
+    <!-- Paywall -->
+    <div id="paywall" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+        <button id="closePaywall" class="modal-close" aria-label="Close">×</button>
+        <h2 id="pwTitle">The Print Pass</h2>
+        <ul class="perks">
+          <li>300-DPI PNG — prints crisp up to 16×20″</li>
+          <li>Vector SVG — frame it at any size</li>
+          <li>No watermark, captioned with your names &amp; date</li>
+          <li>Every palette, unlimited re-downloads</li>
+        </ul>
+        <a id="buyLink" class="btn btn-primary block" href="#" target="_blank" rel="noopener">
+          Get the Print Pass — <span id="paywallPrice">$14</span>
+        </a>
+        <div class="redeem">
+          <p class="redeem-label">Already have a key?</p>
+          <div class="redeem-row">
+            <input id="keyInput" type="text" placeholder="Paste your Print Pass key" autocomplete="off" />
+            <button id="redeemBtn" class="btn btn-ghost" type="button">Unlock</button>
+          </div>
+          <p id="redeemMsg" class="redeem-msg" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <footer class="footer">
+      <span>Made for the people you keep. · Entwine</span>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
